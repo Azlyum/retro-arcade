@@ -1,17 +1,18 @@
 import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, beforeEach, afterEach, it, expect, vi } from "vitest";
 import BugSquash from "./bugSquash";
 
 describe("BugSquash", () => {
   beforeEach(() => {
-    jest.useFakeTimers();
-    jest.spyOn(Math, "random").mockReturnValue(0);
+    vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(0);
   });
 
   afterEach(() => {
-    jest.clearAllTimers();
-    jest.useRealTimers();
-    jest.restoreAllMocks();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it("counts a hit when the player starts pressing before the bug disappears", () => {
@@ -27,7 +28,7 @@ describe("BugSquash", () => {
     fireEvent.pointerDown(firstHoleButton);
 
     act(() => {
-      jest.advanceTimersByTime(701);
+      vi.advanceTimersByTime(701);
     });
 
     fireEvent.click(firstHoleButton);
