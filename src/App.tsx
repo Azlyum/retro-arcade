@@ -10,11 +10,11 @@ export default function App() {
 
   return (
     <>
-      {/* {currentScene === "landing" && (
+      {currentScene === "landing" && (
         <LandingPage onTransitionEnd={() => setScene("arcade")} />
       )}
-      {currentScene === "arcade" && <RetroScene />} */}
-      <RunnerCanvas />
+      {currentScene === "arcade" && <RetroScene />}
+      {/* <RunnerCanvas /> */}
     </>
   );
 }

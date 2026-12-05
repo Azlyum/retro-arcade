@@ -1,11 +1,13 @@
+import playerAsset from "./assets/player.png";
+
 const playerImg = new Image();
-playerImg.src = require("./assets/player.png");
+playerImg.src = playerAsset;
 
 export const drawPlayer = (
   ctx: CanvasRenderingContext2D,
   playerX: number,
   canvasHeight: number,
-  isShieldActive: boolean
+  isShieldActive: boolean,
 ) => {
   const PLAYER_Y = canvasHeight - 100;
   const width = 100;
@@ -36,21 +38,21 @@ export const drawPlayer = (
       shieldX + shieldWidth,
       shieldY,
       shieldX + shieldWidth,
-      shieldY + radius
+      shieldY + radius,
     );
     ctx.lineTo(shieldX + shieldWidth, shieldY + shieldHeight - radius);
     ctx.quadraticCurveTo(
       shieldX + shieldWidth,
       shieldY + shieldHeight,
       shieldX + shieldWidth - radius,
-      shieldY + shieldHeight
+      shieldY + shieldHeight,
     );
     ctx.lineTo(shieldX + radius, shieldY + shieldHeight);
     ctx.quadraticCurveTo(
       shieldX,
       shieldY + shieldHeight,
       shieldX,
-      shieldY + shieldHeight - radius
+      shieldY + shieldHeight - radius,
     );
     ctx.lineTo(shieldX, shieldY + radius);
     ctx.quadraticCurveTo(shieldX, shieldY, shieldX + radius, shieldY);

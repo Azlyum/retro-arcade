@@ -27,3 +27,7 @@ Thumbs.db
 
 # Dependency directories
 .pnpm/
+
+# Vite
+/dist
+/node_modules/.vite
