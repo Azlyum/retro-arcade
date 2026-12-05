@@ -12,9 +12,15 @@ export interface Enemy {
   spriteKey: "html" | "css" | "js";
 }
 
+const enemyAssets = import.meta.glob<string>("./assets/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
 const loadImage = (src: string): HTMLImageElement => {
   const img = new Image();
-  img.src = require(`${src}`);
+  img.src = enemyAssets[src];
   return img;
 };
 
@@ -36,7 +42,7 @@ const enemySprites = {
 export const createEnemies = (
   rows: number,
   cols: number,
-  waveNumber: number
+  waveNumber: number,
 ): Enemy[] => {
   const spacingX = 60;
   const spacingY = 50;
@@ -70,7 +76,7 @@ export const createEnemies = (
         case "blitz":
           spriteKey = "js";
           break;
-      } 
+      }
 
       enemies.push({
         x: offsetX + col * spacingX,
@@ -90,7 +96,7 @@ export const createEnemies = (
 
 export const drawEnemies = (
   ctx: CanvasRenderingContext2D,
-  enemies: Enemy[]
+  enemies: Enemy[],
 ) => {
   const scale = 3;
 
@@ -107,7 +113,7 @@ export const drawEnemies = (
         enemy.x - (enemy.width * (scale - 1)) / 2,
         enemy.y - (enemy.height * (scale - 1)) / 2,
         enemy.width * scale,
-        enemy.height * scale
+        enemy.height * scale,
       );
     }
   });
@@ -121,7 +127,7 @@ export const updateEnemies = (
   playerY: number,
   isFreezeEnemiesActiveRef: { current: any },
   isSlowMotionActiveRef: React.RefObject<boolean>,
-  waveRef: { current: number }
+  waveRef: { current: number },
 ): boolean => {
   let hitBottom = false;
   let hitPlayer = false;

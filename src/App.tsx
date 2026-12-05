@@ -12,6 +12,7 @@ export default function App() {
         <LandingPage onTransitionEnd={() => setScene("arcade")} />
       )}
       {currentScene === "arcade" && <RetroScene />}
+      {/* <RunnerCanvas /> */}
     </>
   );
 }
